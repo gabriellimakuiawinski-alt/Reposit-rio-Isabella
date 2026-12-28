@@ -19,10 +19,11 @@ As fotos ficam em `assets/img/fotos/`. Para trocar uma foto, salve a nova com o 
 
 ```
 selfie-vermelha                           abertura (horizontal)
-selfie-branca, sobre-2                    fotos da seção Sobre mim
+selfie-branca                             foto da seção Sobre mim
 retrato-cachos, canga-verde, retrato-coque,
-retrato-costas, faixa-mirante             tira de fotos depois do Sobre mim
-fora-1, trilha-mata, montanha             colagem da seção Fora das telas
+retrato-costas, faixa-mirante, sobre-2,
+trilha-mata, montanha                     tira de fotos depois do Sobre mim
+fora-1                                    foto da seção Fora das telas
 fotos dos serviços                        campo "imagem" de cada serviço em conteudo.js
 mar-poster.jpg                            quadro mostrado antes do vídeo do mar carregar
 ```
