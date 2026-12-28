@@ -21,7 +21,7 @@ As fotos ficam em `assets/img/fotos/`. Para trocar uma foto, salve a nova com o 
 selfie-vermelha                           abertura (horizontal)
 selfie-branca                             foto da seção Sobre mim
 retrato-cachos, canga-verde, retrato-coque,
-retrato-costas, faixa-mirante, sobre-2,
+faixa-mirante, sobre-2,
 trilha-mata, montanha                     tira de fotos depois do Sobre mim
 fora-1                                    foto da seção Fora das telas
 fotos dos serviços                        campo "imagem" de cada serviço em conteudo.js

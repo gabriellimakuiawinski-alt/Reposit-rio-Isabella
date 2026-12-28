@@ -28,10 +28,16 @@ window.SITE_CONTEUDO = {
       foco: "50% 48%"
     },
     {
+      titulo: "Modelo",
+      descricao: "Minha imagem em campanhas, lookbooks, produções e ações de marca, em foto e vídeo. Formato e direção definidos conforme o projeto.",
+      imagem: "assets/img/fotos/servico-modelo.jpg",
+      foco: "50% 23%"
+    },
+    {
       titulo: "Cobertura de eventos",
       descricao: "Registro e divulgação de eventos por meio de conteúdos que capturam momentos, experiências e detalhes importantes.",
-      imagem: "assets/img/fotos/evento-celular.jpg",
-      foco: "50% 30%"
+      imagem: "assets/img/fotos/servico-evento-oceane.jpg",
+      foco: "50% 45%"
     },
     {
       titulo: "Provador",
