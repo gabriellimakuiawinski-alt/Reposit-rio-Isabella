@@ -18,10 +18,10 @@ Campos de contato vazios não aparecem no site. Sem número de WhatsApp, os bot�
 As fotos ficam em `assets/img/fotos/`. Para trocar uma foto, salve a nova com o mesmo nome:
 
 ```
-hero.jpg                                  abertura (horizontal)
-retrato-coque / selfie-branca / retrato-costas   colagem da seção Sobre mim
-retrato-cachos, canga-verde, selfie-vermelha,
-sobre-2, faixa-mirante                    tira de fotos depois do Sobre mim
+selfie-vermelha                           abertura (horizontal)
+selfie-branca, sobre-2                    fotos da seção Sobre mim
+retrato-cachos, canga-verde, retrato-coque,
+retrato-costas, faixa-mirante             tira de fotos depois do Sobre mim
 fora-1, trilha-mata, montanha             colagem da seção Fora das telas
 fotos dos serviços                        campo "imagem" de cada serviço em conteudo.js
 mar-poster.jpg                            quadro mostrado antes do vídeo do mar carregar

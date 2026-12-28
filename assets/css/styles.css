@@ -417,7 +417,6 @@ strong { font-weight: 500; color: var(--espresso); }
 .arcos--sobre { left: -12%; top: -8%; width: 78%; }
 .sobre__f1 { left: 4%; top: 6%; width: 48%; aspect-ratio: 2 / 3; }
 .sobre__f2 { right: 0; top: 0; width: 44%; aspect-ratio: 2 / 3; z-index: 2; margin-top: 18%; }
-.sobre__f3 { left: 22%; bottom: 0; width: 34%; aspect-ratio: 2 / 3; z-index: 3; }
 
 .sobre__texto {
   display: grid;
@@ -487,7 +486,6 @@ strong { font-weight: 500; color: var(--espresso); }
   padding: 0 clamp(.6rem, 2.4vw, 2.25rem);
 }
 .tira__foto { flex: 2 1 0; min-width: 0; overflow: hidden; background: var(--bege); }
-.tira__foto--larga { flex-grow: 3.6; }
 .tira__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
 
 /* Serviços ------------------------------------------------------------------ */
@@ -1153,10 +1151,15 @@ button.trabalho:hover .trabalho__capa img { transform: scale(1.04); }
   .rodape__linha { margin-top: 1.25rem; padding-top: 1rem; }
 }
 
+/* Celular e tablet: a foto inteira na altura, para o top aparecer */
+@media (max-width: 899px) {
+  .hero__midia { inset: 0; }
+}
+
 /* Tela larga: a foto da abertura vira faixa; nome menor e rosto acima dele */
 @media (min-width: 900px) {
   .hero__quadro { height: calc(60svh - var(--topo)); }
-  .hero__midia img { object-position: 50% 52%; }
+  .hero__midia img { object-position: 50% 58%; }
   .hero__nome { font-size: clamp(2.2rem, 4vw, 5rem); }
   .hero__conteudo { padding-block: 1.1rem; }
   .hero__centro { padding-bottom: .5rem; }
@@ -1184,7 +1187,7 @@ button.trabalho:hover .trabalho__capa img { transform: scale(1.04); }
 
   /* Abertura */
   .hero__quadro { height: calc(50svh - var(--topo)); min-height: 17rem; }
-  .hero__midia img { object-position: 50% 22%; }
+  .hero__midia img { object-position: 56% 30%; }
   .hero__conteudo { padding: .9rem 1rem; }
   .hero__conteudo > .hero__linhas:last-child { padding-right: 0; }
   .hero__nome { font-size: 6.5vw; }
@@ -1194,28 +1197,27 @@ button.trabalho:hover .trabalho__capa img { transform: scale(1.04); }
 
   /* Sobre mim */
   .sobre { grid-template-columns: 36% minmax(0, 1fr); gap: 1rem; }
-  .sobre__colagem { aspect-ratio: auto; }
-  .sobre__f1 { left: 0; top: 0; width: 78%; }
-  .sobre__f2 { right: 0; top: 31%; width: 72%; margin-top: 0; }
-  .sobre__f3 { left: 4%; bottom: 0; width: 68%; }
+  /* Fotos empilhadas, sem uma cobrir a outra */
+  .sobre__colagem, .fora__colagem { display: flex; flex-direction: column; gap: .5rem; aspect-ratio: auto; }
+  .sobre__colagem .colagem__foto, .fora__colagem .colagem__foto {
+    position: relative; inset: auto; flex: 1 1 0; width: 100%; min-height: 0; margin: 0; aspect-ratio: auto;
+  }
+  .colagem__foto img { position: absolute; inset: 0; }
+  .fora__f1 img { object-position: 85% 50%; }
+  .fora__f3 img { object-position: 60% 55%; }
   .sobre__texto { justify-items: start; gap: .5rem; text-align: left; }
   .sobre__texto .sol-titulo { display: none; }
-  .sobre__ola { font-size: 1.6rem; }
+  .sobre__ola { font-size: clamp(1.2rem, 5.7vw, 1.6rem); }
   .sobre__texto > p, .fora__texto > p { font-size: .875rem; }
 
   /* Fora das telas */
   .fora { grid-template-columns: minmax(0, 1fr) 36%; gap: 1rem; }
   .fora__texto { gap: .6rem; }
   .sol-rodape { display: none; }
-  .fora__colagem { aspect-ratio: auto; }
-  .fora__f1 { width: 100%; }
-  .fora__f2 { top: 24%; width: 62%; }
-  .fora__f3 { right: 0; width: 66%; }
   .caixa--sobre-foto { display: none; }
 
   .tira { height: 10.5rem; }
   .tira__foto { flex: 0 0 7rem; }
-  .tira__foto--larga { flex-basis: 14.5rem; }
 
   /* Serviços */
   .servicos__cabeca { gap: .35rem; margin-bottom: .9rem; }
