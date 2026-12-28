@@ -112,6 +112,8 @@
     var midia = document.querySelector("[data-servicos-midia]");
     if (!lista || !conteudo.servicos) return;
 
+    // No celular a lista começa fechada, para a seção caber em meia tela.
+    var abertoInicial = window.matchMedia("(max-width: 767px)").matches ? -1 : 0;
     var quadros = [];
     conteudo.servicos.forEach(function (servico, i) {
       if (midia) {
@@ -127,7 +129,7 @@
 
       var botao = el("button", {
         class: "servico__botao", type: "button",
-        "aria-expanded": i === 0 ? "true" : "false", "aria-controls": idPainel
+        "aria-expanded": i === abertoInicial ? "true" : "false", "aria-controls": idPainel
       }, [
         el("span", { class: "servico__numero", "aria-hidden": "true", text: ROMANOS[i] || String(i + 1) }),
         el("span", { class: "servico__titulo", text: servico.titulo }),
@@ -135,7 +137,7 @@
       ]);
 
       var painel = el("div", {
-        class: "servico__painel" + (i === 0 ? " aberto" : ""), id: idPainel, role: "region", "aria-label": servico.titulo
+        class: "servico__painel" + (i === abertoInicial ? " aberto" : ""), id: idPainel, role: "region", "aria-label": servico.titulo
       }, [el("div", { class: "servico__painel-interno" }, [
         el("div", { class: "servico__corpo" }, [
           el("p", { class: "servico__descricao", text: servico.descricao }),
@@ -143,7 +145,7 @@
         ])
       ])]);
 
-      lista.appendChild(el("li", { class: "servico" + (i === 0 ? " servico--aberto" : ""), "data-indice": i }, [
+      lista.appendChild(el("li", { class: "servico" + (i === abertoInicial ? " servico--aberto" : ""), "data-indice": i }, [
         el("h3", { class: "servico__cabeca" }, [botao]),
         painel
       ]));

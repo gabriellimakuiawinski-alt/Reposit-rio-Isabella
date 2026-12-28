@@ -1166,3 +1166,145 @@ button.trabalho:hover .trabalho__capa img { transform: scale(1.04); }
   .js .mare { display: none; }
   .js .contato__fundo { opacity: 1; transform: none; }
 }
+
+/* Celular: formato compacto --------------------------------------------------
+   Cada parte ocupa cerca de meia tela, para duas aparecerem juntas.
+   Foto e texto ficam lado a lado; trabalhos, marcas e cupons deslizam. */
+
+@media (max-width: 767px) {
+  :root { --secao: 1.6rem; }
+  body { font-size: .9375rem; line-height: 1.45; }
+
+  .titulo { font-size: clamp(1.35rem, 6.2vw, 1.75rem); line-height: 1.08; }
+  .subtitulo { max-width: none; font-size: .875rem; }
+
+  /* Abertura */
+  .hero__quadro { height: calc(50svh - var(--topo)); min-height: 17rem; }
+  .hero__midia img { object-position: 50% 22%; }
+  .hero__conteudo { padding: .9rem 1rem; }
+  .hero__conteudo > .hero__linhas:last-child { padding-right: 0; }
+  .hero__nome { font-size: clamp(1.9rem, 9.6vw, 3rem); }
+  .hero__centro { padding-bottom: .5rem; }
+  .selo { top: 15%; right: 4%; width: 4.75rem; }
+  .faixa { padding: .5rem 0; }
+  .faixa__item { padding: 0 1.1rem; font-size: 1.1rem; }
+
+  /* Sobre mim */
+  .sobre { grid-template-columns: 36% minmax(0, 1fr); gap: 1rem; }
+  .sobre__colagem { aspect-ratio: auto; }
+  .sobre__f1 { left: 0; top: 0; width: 78%; }
+  .sobre__f2 { right: 0; top: 31%; width: 72%; margin-top: 0; }
+  .sobre__f3 { left: 4%; bottom: 0; width: 68%; }
+  .sobre__texto { justify-items: start; gap: .5rem; text-align: left; }
+  .sobre__texto .sol-titulo { display: none; }
+  .sobre__ola { font-size: 1.6rem; }
+  .sobre__texto > p, .fora__texto > p { font-size: .875rem; }
+
+  /* Frase */
+  .frase { grid-template-columns: 1fr 1fr; }
+  .frase__foto { aspect-ratio: 4 / 5; }
+  .frase__conteudo { gap: .75rem; padding: 1rem; }
+  .frase__texto { font-size: 1.35rem; }
+
+  /* Fora das telas */
+  .fora { grid-template-columns: minmax(0, 1fr) 36%; gap: 1rem; }
+  .fora__texto { gap: .6rem; }
+  .sol-rodape { display: none; }
+  .fora__colagem { aspect-ratio: auto; }
+  .fora__f1 { width: 100%; }
+  .fora__f2 { top: 24%; width: 62%; }
+  .fora__f3 { right: 0; width: 66%; }
+  .caixa--sobre-foto { display: none; }
+
+  .faixa-foto { height: 9.5rem; }
+
+  /* Serviços */
+  .servicos__cabeca { gap: .35rem; margin-bottom: .9rem; }
+  .servicos .titulo, .trabalhos .titulo, .marcas .titulo { max-width: none; }
+  .servicos__corpo { grid-template-columns: 34% minmax(0, 1fr); gap: 1rem; align-items: start; }
+  .servicos__midia { aspect-ratio: auto; height: 14.5rem; }
+  .servico__botao { grid-template-columns: 1.4rem 1fr .9rem; gap: .4rem; align-items: center; min-height: 2.75rem; padding: .3rem 0; }
+  .servico__numero { font-size: .95rem; }
+  .servico__titulo { font-size: 1.05rem; }
+  .servico__sinal { width: .9rem; height: .9rem; }
+  .servico__corpo { padding: 0 0 1rem; }
+  .servico__corpo .botao { margin-top: .75rem; padding-inline: 1rem; letter-spacing: .1em; }
+
+  /* Trilhos que deslizam para o lado */
+  .filtros, .galeria__lista, .marcas__grade, .cupons__grade {
+    margin-inline: calc(var(--margem) * -1);
+    padding-inline: var(--margem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--margem);
+    scrollbar-width: none;
+  }
+  .filtros::-webkit-scrollbar, .galeria__lista::-webkit-scrollbar,
+  .marcas__grade::-webkit-scrollbar, .cupons__grade::-webkit-scrollbar { display: none; }
+
+  /* Trabalhos */
+  .trabalhos__cabeca { gap: .35rem; }
+  .filtros { flex-wrap: nowrap; gap: 1.4rem; margin-block: .4rem .8rem; }
+  .filtro { flex: none; white-space: nowrap; letter-spacing: .12em; }
+  .filtro::after { bottom: 0; }
+  .galeria__lista { display: flex; gap: .7rem; scroll-snap-type: x proximity; }
+  .galeria__item { flex: 0 0 33vw; scroll-snap-align: start; }
+  .trabalho__capa,
+  .galeria__lista > :first-child .trabalho__capa { aspect-ratio: 4 / 5; }
+  .trabalho__tipo { top: .4rem; left: .4rem; padding: .1rem .4rem; letter-spacing: .1em; }
+  .trabalho__legenda { gap: 0; padding-top: .4rem; }
+  .trabalho__categoria { overflow: hidden; letter-spacing: .04em; text-overflow: ellipsis; white-space: nowrap; }
+  .trabalho__titulo { overflow: hidden; font-size: 1rem; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Marcas */
+  .marcas__cabeca { gap: .25rem; }
+  .marcas__contagem { font-size: 1rem; }
+  .marcas__grade {
+    display: grid;
+    grid-template-rows: repeat(3, 4rem);
+    grid-auto-flow: column;
+    grid-auto-columns: 29vw;
+    justify-content: start;
+    margin-top: .75rem;
+  }
+  .marca { min-height: 0; padding: .5rem .75rem; }
+  .marca img { max-height: 2.4rem; }
+  .marca--quadrada img { max-height: 3.1rem; }
+  .marca__nome { font-size: .85rem; letter-spacing: .12em; }
+
+  /* Cupons */
+  .cupons { padding-bottom: 2.5rem; }
+  .cupons__cabeca { gap: .35rem; }
+  .cupons__grade {
+    grid-template-columns: none;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: 43vw;
+    gap: .6rem;
+    margin-top: .9rem;
+  }
+  .cupom { grid-template-rows: 2rem auto auto; gap: .2rem; padding: .6rem .5rem; }
+  .cupom__logo { max-width: 6rem; max-height: 1.8rem; }
+  .cupom__nome { font-size: .9rem; }
+  .cupom__codigo { font-size: 1rem; letter-spacing: .03em; }
+
+  /* Contato */
+  .contato { min-height: 0; padding: 3.5rem var(--lateral) 1.75rem; }
+  .ondas { height: 2.5rem; }
+  .contato__grade { grid-template-columns: minmax(0, 1fr) 30%; gap: 1.25rem; }
+  .contato__conteudo { gap: .75rem; }
+  .contato__texto { font-size: .9375rem; }
+  .contato__acoes { gap: .75rem; margin-top: 0; }
+  .contato__acoes .botao { padding-inline: 1rem; letter-spacing: .1em; }
+  .contato__canais { padding: .3rem .9rem; }
+  .contato__arco { width: 100%; }
+  .js .mare-subiu::before { transform: translate(.4rem, -.4rem); }
+
+  /* Quadros pequenos: sem parallax, que deixaria um vão na borda da foto */
+  .colagem__foto img, .frase__foto img, .faixa-foto img { transform: scale(var(--escala)); }
+
+  .menu-botao { min-height: 2.75rem; padding: 0 1rem; letter-spacing: .16em; }
+
+  .rodape { padding-top: 1.5rem; padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  .rodape__linha { margin-top: .9rem; padding-top: .9rem; }
+}
