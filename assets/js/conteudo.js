@@ -35,7 +35,7 @@ window.SITE_CONTEUDO = {
     },
     {
       titulo: "Cobertura de eventos",
-      descricao: "Registro e divulgação de eventos por meio de conteúdos que capturam momentos, experiências e detalhes importantes.",
+      descricao: "Registro e divulgação de eventos, do início ao fim, com conteúdo que mostra o clima, os momentos e os detalhes importantes.",
       imagem: "assets/img/fotos/servico-evento-oceane.jpg",
       foco: "50% 45%"
     },
@@ -46,11 +46,10 @@ window.SITE_CONTEUDO = {
       foco: "50% 36%"
     },
     {
-      titulo: "Resenha e experiência em lugares e com produtos",
-      curto: "Resenhas e experiências",
-      descricao: "Visita a lugares e teste de produtos no dia a dia, apresentando experiências de forma natural e próxima.",
-      imagem: "assets/img/fotos/espreguicadeira.jpg",
-      foco: "50% 62%"
+      titulo: "Resenha e experiências",
+      descricao: "Visito lugares e testo produtos no meu dia a dia, contando como foi com uma opinião clara, de forma espontânea e próxima.",
+      imagem: "assets/img/fotos/servico-resenha-principia.jpg",
+      foco: "50% 73%"
     }
   ],
 
