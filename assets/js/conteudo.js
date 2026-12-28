@@ -16,7 +16,7 @@ window.SITE_CONTEUDO = {
     {
       titulo: "Conteúdos para divulgação da sua marca no meu perfil",
       curto: "Divulgação no meu perfil",
-      descricao: "Reels, stories e posts que conectam produtos e experiências à minha rotina e à minha forma de criar conteúdo.",
+      descricao: "Reels, stories e posts que conectam produtos e experiências à minha rotina.",
       imagem: "assets/img/fotos/servico-marcas.jpg",
       foco: "50% 60%"
     },
