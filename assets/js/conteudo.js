@@ -10,15 +10,15 @@ window.SITE_CONTEUDO = {
     {
       titulo: "Conteúdo UGC",
       descricao: "Vídeos no estilo cliente real, produzidos para que as marcas utilizem em seus próprios canais de comunicação.",
-      imagem: "assets/img/fotos/selfie-treino.jpg",
-      foco: "50% 38%"
+      imagem: "assets/img/fotos/servico-ugc-elseve.jpg",
+      foco: "50% 33%"
     },
     {
       titulo: "Conteúdos para divulgação da sua marca no meu perfil",
       curto: "Divulgação no meu perfil",
       descricao: "Reels, stories e posts que conectam produtos e experiências à minha rotina.",
-      imagem: "assets/img/fotos/servico-marcas.jpg",
-      foco: "50% 60%"
+      imagem: "assets/img/fotos/servico-evento-oceane.jpg",
+      foco: "50% 45%"
     },
     {
       titulo: "Produção de foto e vídeo",
@@ -36,8 +36,8 @@ window.SITE_CONTEUDO = {
     {
       titulo: "Cobertura de eventos",
       descricao: "Registro e divulgação de eventos, do início ao fim, com conteúdo que mostra o clima, os momentos e os detalhes importantes.",
-      imagem: "assets/img/fotos/servico-evento-oceane.jpg",
-      foco: "50% 45%"
+      imagem: "assets/img/fotos/servico-marcas.jpg",
+      foco: "50% 60%"
     },
     {
       titulo: "Provador",
