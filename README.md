@@ -18,13 +18,13 @@ Campos de contato vazios não aparecem no site. Sem número de WhatsApp, os bot�
 As fotos ficam em `assets/img/fotos/`. Para trocar uma foto, salve a nova com o mesmo nome:
 
 ```
-hero.jpg                abertura (horizontal; hoje: selfie de jaqueta preta)
-sobre-1/2/3.jpg         colagem da seção Sobre mim (trem e porta vermelha)
-retrato-praia.jpg       foto ao lado da frase "Tudo pelo meu olhar"
-fora-1/2/3.jpg          colagem da seção Fora das telas (exposição, skate, cidade)
-faixa-mirante.jpg       faixa larga de foto antes dos serviços
-servico-*.jpg           uma foto por serviço; troca ao escolher o serviço
-mar-poster.jpg          quadro mostrado antes do vídeo do mar carregar
+hero.jpg                                  abertura (horizontal)
+retrato-coque / selfie-branca / retrato-costas   colagem da seção Sobre mim
+retrato-cachos, canga-verde, selfie-vermelha,
+sobre-2, faixa-mirante                    tira de fotos depois do Sobre mim
+fora-1, trilha-mata, montanha             colagem da seção Fora das telas
+fotos dos serviços                        campo "imagem" de cada serviço em conteudo.js
+mar-poster.jpg                            quadro mostrado antes do vídeo do mar carregar
 ```
 
 Capas dos trabalhos: `assets/img/capas/`. Vídeos: `assets/video/mar.mp4` (o vídeo no arco do contato) e `assets/video/mar-fundo.mp4` (textura de mar desfocada no fundo, recortada do mesmo vídeo). Os dois vão e voltam para o loop não ter corte, e só tocam quando estão na tela.
@@ -49,6 +49,8 @@ Em `assets/js/conteudo.js`, dentro de `trabalhos: [ ]`:
 Com `url`, o clique abre a publicação original em nova aba. Para abrir um vídeo no próprio site, preencha `video: "assets/video/arquivo.mp4"`.
 
 Com `url`, o clique abre o Reel original. Sem `url`, a foto amplia no próprio site. As capas dos Reels ficam em `assets/img/capas/reel-XX.jpg`.
+
+Para tirar um trabalho do site sem apagar, coloque `oculto: true` nele. Categoria sem trabalho visível não aparece.
 
 ## Logotipos
 

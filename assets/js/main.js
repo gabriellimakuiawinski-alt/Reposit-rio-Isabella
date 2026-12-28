@@ -93,7 +93,7 @@
     function grupo() {
       var g = el("div", { class: "faixa__grupo" });
       conteudo.servicos.forEach(function (s) {
-        g.appendChild(el("span", { class: "faixa__item", text: s.titulo }));
+        g.appendChild(el("span", { class: "faixa__item", text: s.curto || s.titulo }));
         g.appendChild(el("span", { class: "faixa__estrela", text: "✦" }));
       });
       return g;
@@ -103,82 +103,30 @@
     trilho.appendChild(grupo());
   }
 
-  /* Serviços: lista que abre um por vez e foto grande que acompanha */
-  var ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+  /* Serviços: cartões com foto */
   var TONS = ["foto--quente", "foto--oliva", "foto--areia", "foto--noite", "foto--rosa"];
 
   function iniciarServicos() {
-    var lista = document.querySelector("[data-servicos]");
-    var midia = document.querySelector("[data-servicos-midia]");
-    if (!lista || !conteudo.servicos) return;
+    var grade = document.querySelector("[data-servicos]");
+    if (!grade || !conteudo.servicos) return;
 
-    // No celular a lista começa fechada, para a seção caber em meia tela.
-    var abertoInicial = window.matchMedia("(max-width: 767px)").matches ? -1 : 0;
-    var quadros = [];
     conteudo.servicos.forEach(function (servico, i) {
-      if (midia) {
-        var quadro = el("div", { class: "servicos__quadro" + (i === 0 ? " ativo" : "") }, [
-          foto(servico.imagem, "", TONS[i % TONS.length], "Foto · " + servico.titulo)
-        ]);
-        midia.appendChild(quadro);
-        quadros.push(quadro);
-      }
-
-      var idPainel = "servico-" + i;
+      var capa = foto(servico.imagem, "", TONS[i % TONS.length]);
+      capa.classList.add("servico__foto");
+      var img = capa.querySelector("img");
+      if (img && servico.foco) img.style.objectPosition = servico.foco;
       var mensagem = String(config.mensagemServico || "").replace("{servico}", servico.titulo);
+      var link = botaoOrcamento("Solicitar orçamento", mensagem, "servico__link");
+      link.setAttribute("aria-label", "Solicitar orçamento: " + servico.titulo);
 
-      var botao = el("button", {
-        class: "servico__botao", type: "button",
-        "aria-expanded": i === abertoInicial ? "true" : "false", "aria-controls": idPainel
-      }, [
-        el("span", { class: "servico__numero", "aria-hidden": "true", text: ROMANOS[i] || String(i + 1) }),
-        el("span", { class: "servico__titulo", text: servico.titulo }),
-        el("span", { class: "servico__sinal", "aria-hidden": "true" })
-      ]);
-
-      var painel = el("div", {
-        class: "servico__painel" + (i === abertoInicial ? " aberto" : ""), id: idPainel, role: "region", "aria-label": servico.titulo
-      }, [el("div", { class: "servico__painel-interno" }, [
-        el("div", { class: "servico__corpo" }, [
-          el("p", { class: "servico__descricao", text: servico.descricao }),
-          botaoOrcamento("Solicitar orçamento", mensagem)
-        ])
-      ])]);
-
-      lista.appendChild(el("li", { class: "servico" + (i === abertoInicial ? " servico--aberto" : ""), "data-indice": i }, [
-        el("h3", { class: "servico__cabeca" }, [botao]),
-        painel
+      grade.appendChild(el("li", { class: "servico" }, [
+        capa,
+        el("h3", { class: "servico__titulo", text: servico.titulo }),
+        el("p", { class: "servico__descricao", text: servico.descricao }),
+        link
       ]));
     });
-
-    cascata(lista.children, 5);
-
-    function mostrarQuadro(i) {
-      quadros.forEach(function (q, j) { q.classList.toggle("ativo", j === i); });
-    }
-
-    lista.addEventListener("click", function (e) {
-      var botao = e.target.closest(".servico__botao");
-      if (!botao) return;
-      var abrir = botao.getAttribute("aria-expanded") !== "true";
-      lista.querySelectorAll(".servico").forEach(function (item) {
-        var b = item.querySelector(".servico__botao");
-        var ativo = abrir && b === botao;
-        b.setAttribute("aria-expanded", String(ativo));
-        item.classList.toggle("servico--aberto", ativo);
-        item.querySelector(".servico__painel").classList.toggle("aberto", ativo);
-        if (ativo) mostrarQuadro(Number(item.getAttribute("data-indice")));
-      });
-    });
-
-    lista.addEventListener("mouseover", function (e) {
-      var item = e.target.closest(".servico");
-      if (item) mostrarQuadro(Number(item.getAttribute("data-indice")));
-    });
-    lista.addEventListener("mouseleave", function () {
-      var aberto = lista.querySelector(".servico--aberto");
-      if (aberto) mostrarQuadro(Number(aberto.getAttribute("data-indice")));
-    });
+    cascata(grade.children, 3);
   }
 
   /* Trabalhos e cases */
@@ -198,7 +146,6 @@
     }
 
     var legenda = el("div", { class: "trabalho__legenda" }, [
-      el("span", { class: "trabalho__categoria", text: nomeCategoria(trabalho.categoria) }),
       trabalho.titulo ? el("span", { class: "trabalho__titulo", text: trabalho.titulo }) : null,
       trabalho.descricao ? el("span", { class: "trabalho__descricao", text: trabalho.descricao }) : null
     ]);
@@ -240,9 +187,12 @@
     var galeria = document.querySelector("[data-galeria]");
     if (!filtros || !galeria) return;
 
-    var categorias = [{ id: "todos", nome: "Todos" }].concat(conteudo.categorias || []);
-    var trabalhos = conteudo.trabalhos || [];
-    var atual = "todos";
+    var trabalhos = (conteudo.trabalhos || []).filter(function (t) { return !t.oculto; });
+    var categorias = (conteudo.categorias || []).filter(function (c) {
+      return config.mostrarEspacosReservados || trabalhos.some(function (t) { return t.categoria === c.id; });
+    });
+    if (!categorias.length) return;
+    var atual = categorias[0].id;
 
     categorias.forEach(function (cat, i) {
       filtros.appendChild(el("button", {
@@ -254,18 +204,16 @@
 
     function montar(categoriaId) {
       var lista = el("ul", { class: "galeria__lista" });
-      var itens = trabalhos.filter(function (t) { return categoriaId === "todos" || t.categoria === categoriaId; });
+      var itens = trabalhos.filter(function (t) { return t.categoria === categoriaId; });
 
       if (itens.length) {
         itens.forEach(function (t, i) { lista.appendChild(cartaoTrabalho(t, i)); });
       } else if (config.mostrarEspacosReservados) {
-        var ids = categoriaId === "todos"
-          ? (conteudo.categorias || []).map(function (c) { return c.id; }).concat(["beleza", "moda", "eventos"])
-          : [categoriaId, categoriaId, categoriaId, categoriaId, categoriaId];
+        var ids = [categoriaId, categoriaId, categoriaId, categoriaId];
         ids.forEach(function (id, i) { lista.appendChild(espacoReservado(id, i)); });
       } else {
         var vazio = el("div", { class: "galeria__vazio" }, [
-          el("p", { text: categoriaId === "todos" ? "Os trabalhos chegam aqui em breve." : "Os trabalhos de " + nomeCategoria(categoriaId) + " chegam aqui em breve." })
+          el("p", { text: "Os trabalhos de " + nomeCategoria(categoriaId) + " chegam aqui em breve." })
         ]);
         if (config.instagram) {
           vazio.appendChild(el("a", { class: "link-sublinhado", href: "https://www.instagram.com/" + config.instagram + "/", target: "_blank", rel: "noopener", text: "Enquanto isso, veja meu Instagram" }));
@@ -286,6 +234,8 @@
       });
       galeria.setAttribute("aria-labelledby", botao.id);
       if (focar) botao.focus();
+      // Desliza a linha de categorias para a escolhida ficar inteira na tela.
+      filtros.scrollTo({ left: botao.offsetLeft - (filtros.clientWidth - botao.offsetWidth) / 2, behavior: reduzirMovimento ? "auto" : "smooth" });
       if (id === atual) return;
       atual = id;
 
@@ -317,7 +267,6 @@
       if (proximo) {
         e.preventDefault();
         selecionar(proximo, true);
-        proximo.scrollIntoView({ block: "nearest", inline: "nearest" });
       }
     });
 
@@ -331,7 +280,7 @@
       galeria.classList.remove("com-foco");
     });
 
-    galeria.setAttribute("aria-labelledby", "filtro-todos");
+    galeria.setAttribute("aria-labelledby", "filtro-" + atual);
     montar(atual);
     iniciarVisor(galeria);
   }
@@ -390,7 +339,14 @@
 
   /* Cupons: toque para copiar */
   function copiarTexto(texto) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(texto);
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(texto).catch(function () { return copiarPorCampo(texto); });
+    }
+    return copiarPorCampo(texto);
+  }
+
+  // Reserva para navegadores que bloqueiam a área de transferência.
+  function copiarPorCampo(texto) {
     return new Promise(function (ok, falha) {
       var campo = el("textarea", { readonly: true, style: "position:fixed;opacity:0" });
       campo.value = texto;
@@ -413,7 +369,7 @@
       var botao = el("button", { class: "cupom", type: "button", "data-codigo": cupom.codigo, "aria-label": "Copiar cupom " + cupom.codigo + " da " + cupom.marca }, [
         el("span", { class: "cupom__marca" }, [marca]),
         el("span", { class: "cupom__codigo", text: cupom.codigo }),
-        el("span", { class: "cupom__acao", "aria-hidden": "true", text: "Copiar cupom" })
+        el("span", { class: "cupom__acao", "aria-hidden": "true", text: "Copiar" })
       ]);
       grade.appendChild(el("li", null, [botao]));
     });
@@ -428,9 +384,10 @@
         botao.classList.add("copiado");
         acao.textContent = "Copiado!";
         if (aviso) aviso.textContent = "Cupom " + codigo + " copiado.";
-        setTimeout(function () { botao.classList.remove("copiado"); acao.textContent = "Copiar cupom"; }, 2200);
+        setTimeout(function () { botao.classList.remove("copiado"); acao.textContent = "Copiar"; }, 2200);
       }, function () {
-        acao.textContent = "Selecione e copie: " + codigo;
+        acao.textContent = "Não copiou";
+        if (aviso) aviso.textContent = "Não foi possível copiar. O código é " + codigo + ".";
       });
     });
   }
@@ -542,7 +499,7 @@
         itens.push({ el: img, v: [0.05, 0.11, 0.17][i % 3] });
       });
     });
-    document.querySelectorAll(".frase__foto img, .faixa-foto img").forEach(function (img) {
+    document.querySelectorAll(".tira__foto img").forEach(function (img) {
       itens.push({ el: img, v: 0.12 });
     });
     if (!itens.length) return;
@@ -563,37 +520,6 @@
       if (!agendado) { agendado = true; requestAnimationFrame(atualizar); }
     }, { passive: true });
     window.addEventListener("resize", atualizar);
-    atualizar();
-  }
-
-  /* Frase que acende palavra por palavra ao rolar (inspirado em text-reveal, sem prender a rolagem) */
-  function iniciarRevelarPalavras() {
-    var frase = document.querySelector("[data-revelar-palavras]");
-    if (!frase) return;
-    var texto = frase.textContent.trim();
-    frase.setAttribute("aria-label", texto);
-    frase.textContent = "";
-    var palavras = texto.split(/\s+/).map(function (p) {
-      var s = el("span", { class: "palavra", "aria-hidden": "true", text: p });
-      frase.appendChild(s);
-      frase.appendChild(document.createTextNode(" "));
-      return s;
-    });
-    if (reduzirMovimento) { palavras.forEach(function (p) { p.classList.add("acesa"); }); return; }
-
-    var agendado = false;
-    function atualizar() {
-      agendado = false;
-      var r = frase.getBoundingClientRect();
-      var alto = window.innerHeight;
-      // 0 quando a frase entra por baixo, 1 quando chega a 35% do topo
-      var progresso = Math.min(1, Math.max(0, (alto - r.top) / (alto * 0.65 + r.height * 0.5)));
-      var acesas = Math.round(progresso * palavras.length);
-      palavras.forEach(function (p, i) { p.classList.toggle("acesa", i < acesas); });
-    }
-    window.addEventListener("scroll", function () {
-      if (!agendado) { agendado = true; requestAnimationFrame(atualizar); }
-    }, { passive: true });
     atualizar();
   }
 
@@ -701,7 +627,6 @@
   iniciarCupons();
   iniciarContato();
   iniciarParallax();
-  iniciarRevelarPalavras();
   iniciarTopo();
   iniciarParallaxHero();
   iniciarMar();

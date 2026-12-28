@@ -4,42 +4,58 @@
  * copie um bloco { ... }, cole abaixo e ajuste os campos.
  */
 window.SITE_CONTEUDO = {
+  // "curto" (opcional) é o nome usado na faixa que corre no topo.
+  // "foco" ajusta o ponto da foto que aparece no recorte (horizontal vertical).
   servicos: [
-    {
-      titulo: "Conteúdo para marcas",
-      descricao: "Reels, stories e posts para divulgar marcas no meu perfil, conectando produtos e experiências à minha rotina e à minha forma de criar conteúdo.",
-      imagem: "assets/img/fotos/servico-marcas.jpg" // foto grande ao lado da lista
-    },
     {
       titulo: "Conteúdo UGC",
       descricao: "Vídeos no estilo cliente real, produzidos para que as marcas utilizem em seus próprios canais de comunicação.",
-      imagem: "assets/img/fotos/servico-ugc.jpg"
+      imagem: "assets/img/fotos/selfie-treino.jpg",
+      foco: "50% 38%"
     },
     {
-      titulo: "Produção de foto e vídeo",
+      titulo: "Conteúdos para divulgação da sua marca no meu perfil",
+      curto: "Divulgação no meu perfil",
+      descricao: "Reels, stories e posts que conectam produtos e experiências à minha rotina e à minha forma de criar conteúdo.",
+      imagem: "assets/img/fotos/servico-marcas.jpg",
+      foco: "50% 60%"
+    },
+    {
+      titulo: "Produção de foto e vídeo (videomaker)",
+      curto: "Foto e vídeo",
       descricao: "Planejamento, captação, edição e entrega de conteúdos visuais pensados para comunicar ideias, experiências e produtos.",
-      imagem: "assets/img/fotos/servico-producao.jpg"
+      imagem: "assets/img/fotos/ensaio-gravando.jpg",
+      foco: "50% 48%"
     },
     {
       titulo: "Cobertura de eventos",
       descricao: "Registro e divulgação de eventos por meio de conteúdos que capturam momentos, experiências e detalhes importantes.",
-      imagem: "assets/img/fotos/servico-eventos.jpg"
+      imagem: "assets/img/fotos/evento-celular.jpg",
+      foco: "50% 30%"
     },
     {
-      titulo: "Resenha e experiência com produtos",
-      descricao: "Teste e demonstração de produtos no dia a dia, apresentando experiências de forma natural e próxima.",
-      imagem: "assets/img/fotos/servico-resenha.jpg"
+      titulo: "Provador",
+      descricao: "Looks provados no corpo, mostrando caimento, detalhes e combinações das peças.",
+      imagem: "assets/img/fotos/provador.jpg",
+      foco: "50% 36%"
+    },
+    {
+      titulo: "Resenha e experiência em lugares e com produtos",
+      curto: "Resenhas e experiências",
+      descricao: "Visita a lugares e teste de produtos no dia a dia, apresentando experiências de forma natural e próxima.",
+      imagem: "assets/img/fotos/espreguicadeira.jpg",
+      foco: "50% 62%"
     }
   ],
 
   // O "id" é usado no campo "categoria" de cada trabalho.
   categorias: [
     { id: "beleza", nome: "Beleza e Autocuidado" },
-    { id: "moda", nome: "Moda" },
-    { id: "saude", nome: "Saúde e Bem-estar" },
     { id: "eventos", nome: "Eventos" },
-    { id: "viagem", nome: "Viagem e Lifestyle" },
-    { id: "criacoes", nome: "Criações e Reflexões" }
+    { id: "saude", nome: "Saúde e Bem-estar" },
+    { id: "moda", nome: "Moda" },
+    { id: "criacoes", nome: "Criações e Reflexões" },
+    { id: "viagem", nome: "Viagem e Lifestyle" }
   ],
 
   /*
@@ -54,6 +70,7 @@ window.SITE_CONTEUDO = {
    *   video: ""                                    // opcional: "assets/video/arquivo.mp4" abre no visor do site
    * }
    */
+  // "oculto: true" tira o trabalho do site sem apagar daqui. Categoria sem trabalho visível não aparece.
   // Preencha "url" com o link da publicação original para o trabalho abrir no Instagram/TikTok.
   trabalhos: [
     { titulo: "Kibon", categoria: "eventos", capa: "assets/img/capas/reel-01.jpg", url: "https://www.instagram.com/reel/DU8vTQLiQum/", tipo: "reels" },
@@ -68,15 +85,15 @@ window.SITE_CONTEUDO = {
     { titulo: "Vale o hype?", categoria: "beleza", capa: "assets/img/capas/reel-15.jpg", url: "https://www.instagram.com/reel/DbEfvo8iTaw/", tipo: "reels" },
     { titulo: "Uma noite na Casa Laces", categoria: "eventos", capa: "assets/img/capas/reel-16.jpg", url: "https://www.instagram.com/reel/DbUGDuJBvEz/", tipo: "reels" },
     { titulo: "3 coisas que consumo na internet", categoria: "criacoes", capa: "assets/img/capas/reel-17.jpg", url: "https://www.instagram.com/reel/DbWl_xciHZB/", tipo: "reels" },
-    { titulo: "Óleo de avocado Avozon", categoria: "beleza", capa: "assets/img/capas/reel-09.jpg", url: "https://www.instagram.com/reel/DY5mC-0izSm/", tipo: "reels" },
-    { titulo: "", categoria: "beleza", capa: "assets/img/capas/reel-05.jpg", url: "https://www.instagram.com/reel/DV045iwDV7t/", tipo: "reels" },
-    { titulo: "", categoria: "moda", capa: "assets/img/capas/reel-07.jpg", url: "https://www.instagram.com/reel/DYAwW70SjKO/", tipo: "reels" },
+    { titulo: "Óleo de avocado Avozon", categoria: "beleza", capa: "assets/img/capas/reel-09.jpg", url: "https://www.instagram.com/reel/DY5mC-0izSm/", tipo: "reels", oculto: true },
+    { titulo: "", categoria: "beleza", capa: "assets/img/capas/reel-05.jpg", url: "https://www.instagram.com/reel/DV045iwDV7t/", tipo: "reels", oculto: true },
+    { titulo: "", categoria: "moda", capa: "assets/img/capas/reel-07.jpg", url: "https://www.instagram.com/reel/DYAwW70SjKO/", tipo: "reels", oculto: true },
     { titulo: "", categoria: "moda", capa: "assets/img/capas/reel-12.jpg", url: "https://www.instagram.com/reel/DZtFYEDCmIg/", tipo: "reels" },
-    { titulo: "", categoria: "moda", capa: "assets/img/capas/reel-04.jpg", url: "https://www.instagram.com/reel/DVhb70nCT-H/", tipo: "reels" },
-    { titulo: "", categoria: "criacoes", capa: "assets/img/capas/reel-03.jpg", url: "https://www.instagram.com/reel/DVZngx6gUer/", tipo: "reels" },
-    { titulo: "", categoria: "eventos", capa: "assets/img/capas/reel-19.jpg", url: "https://www.instagram.com/reel/DcoeoQbgLmQ/", tipo: "reels" },
-    { titulo: "TAO DEO", categoria: "beleza", capa: "assets/img/capas/tao-deo.jpg", url: "", tipo: "post" },
-    { titulo: "", categoria: "viagem", capa: "assets/img/capas/mirante.jpg", url: "", tipo: "post" }
+    { titulo: "", categoria: "moda", capa: "assets/img/capas/reel-04.jpg", url: "https://www.instagram.com/reel/DVhb70nCT-H/", tipo: "reels", oculto: true },
+    { titulo: "", categoria: "criacoes", capa: "assets/img/capas/reel-03.jpg", url: "https://www.instagram.com/reel/DVZngx6gUer/", tipo: "reels", oculto: true },
+    { titulo: "", categoria: "eventos", capa: "assets/img/capas/reel-19.jpg", url: "https://www.instagram.com/reel/DcoeoQbgLmQ/", tipo: "reels", oculto: true },
+    { titulo: "TAO DEO", categoria: "beleza", capa: "assets/img/capas/tao-deo.jpg", url: "", tipo: "post", oculto: true },
+    { titulo: "", categoria: "viagem", capa: "assets/img/capas/mirante.jpg", url: "", tipo: "post", oculto: true }
   ],
 
   /*

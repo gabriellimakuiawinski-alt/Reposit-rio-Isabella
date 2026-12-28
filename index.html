@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..500;1,6..96,400&family=Jost:wght@300;400;500&family=Oswald:wght@200;300&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2027">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -82,18 +82,11 @@
 
           <div class="hero__linhas" aria-hidden="true">
             <span class="hero__linha-fina"></span>
-            <span class="hero__rotulo">Portfólio 2026</span>
+            <span class="hero__rotulo">Portfólio 2027</span>
             <span class="hero__linha-fina"></span>
           </div>
         </div>
 
-        <div class="selo" aria-hidden="true">
-          <svg class="selo__texto" viewBox="0 0 200 200">
-            <defs><path id="circulo-selo" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-            <text><textPath href="#circulo-selo" textLength="488">criadora de conteúdo ✦ lash designer ✦ crochê ✦ </textPath></text>
-          </svg>
-          <svg class="selo__sol" viewBox="0 0 60 60"><use href="#sol"/></svg>
-        </div>
       </div>
     </section>
 
@@ -107,13 +100,13 @@
       <div class="sobre__colagem">
         <svg class="arcos arcos--sobre" aria-hidden="true" viewBox="0 0 400 400"><use href="#arcos"/></svg>
         <figure class="colagem__foto sobre__f1 revelar-foto">
-          <img src="assets/img/fotos/sobre-1.jpg" alt="Isa sorrindo na janela de um trem" width="853" height="1280" loading="lazy">
+          <img src="assets/img/fotos/retrato-coque.jpg" alt="Retrato da Isa de cabelo preso e colete preto" width="1067" height="1600" loading="lazy">
         </figure>
         <figure class="colagem__foto sobre__f2 revelar-foto">
-          <img src="assets/img/fotos/sobre-2.jpg" alt="Isa com o braço erguido na janela do trem" width="853" height="1280" loading="lazy">
+          <img src="assets/img/fotos/selfie-branca.jpg" alt="Selfie da Isa de top branco" width="1067" height="1600" loading="lazy">
         </figure>
         <figure class="colagem__foto sobre__f3 revelar-foto">
-          <img src="assets/img/fotos/sobre-3.jpg" alt="Selfie da Isa diante de uma porta antiga vermelha" width="853" height="1280" loading="lazy">
+          <img src="assets/img/fotos/retrato-costas.jpg" alt="Isa olhando por cima do ombro, de calça risca de giz" width="1067" height="1600" loading="lazy">
         </figure>
       </div>
 
@@ -125,42 +118,13 @@
       </div>
     </section>
 
-    <!-- Frase sobre a foto da praia -->
-    <section class="frase" aria-label="Frase da Isa">
-      <div class="frase__foto revelar-foto">
-        <img src="assets/img/fotos/retrato-praia.jpg" alt="Retrato da Isa na praia com um lenço verde" width="1200" height="1600" loading="lazy">
-      </div>
-      <div class="frase__conteudo">
-        <h2 class="titulo titulo--claro surgir">Meu olhar</h2>
-        <p class="frase__texto" data-revelar-palavras>Tudo pelo meu olhar, e é por ele que eu quero me conectar com você.</p>
-      </div>
-    </section>
-
-    <!-- Fora das telas -->
-    <section class="fora" aria-labelledby="fora-titulo">
-      <div class="fora__texto">
-        <h2 class="titulo surgir" id="fora-titulo">Fora das telas</h2>
-        <p class="surgir">Fora das telas, sou <strong>lash designer</strong> e tenho meu próprio <strong>studio de cílios</strong>. Também faço peças em <strong>crochê</strong>, que é meu jeito de desacelerar e criar algo com a minha identidade.</p>
-        <p class="surgir">Durante minha trajetória, tive o prazer de trabalhar com algumas marcas que se conectaram com a minha visão de mundo. E agora, espero que possamos criar algo incrível juntos através dessa mesma perspectiva!</p>
-        <svg class="sol-rodape surgir" aria-hidden="true" viewBox="0 0 60 60"><use href="#sol"/></svg>
-      </div>
-      <div class="fora__colagem">
-        <figure class="colagem__foto fora__f1 revelar-foto">
-          <img src="assets/img/fotos/fora-1.jpg" alt="Isa de top de crochê observando quadros em uma exposição" width="1600" height="1066" loading="lazy">
-        </figure>
-        <figure class="colagem__foto fora__f2 revelar-foto">
-          <img src="assets/img/fotos/fora-2.jpg" alt="Isa andando de skate em uma ciclovia arborizada" width="728" height="1280" loading="lazy">
-        </figure>
-        <figure class="colagem__foto fora__f3 revelar-foto">
-          <img src="assets/img/fotos/fora-3.jpg" alt="Isa de vestido cinza e óculos escuros no centro da cidade" width="720" height="1280" loading="lazy">
-          <figcaption class="caixa caixa--sobre-foto">Viagens, treinos, autocuidado e cidade.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Faixa de foto larga -->
-    <div class="faixa-foto revelar-foto" aria-hidden="true">
-      <img src="assets/img/fotos/faixa-mirante.jpg" alt="" width="1201" height="1600" loading="lazy">
+    <!-- Tira de fotos -->
+    <div class="tira" role="group" aria-label="Fotos da Isa" tabindex="0">
+      <div class="tira__foto"><img src="assets/img/fotos/retrato-cachos.jpg" alt="Isa mexendo nos cachos" width="1067" height="1600" loading="lazy"></div>
+      <div class="tira__foto"><img src="assets/img/fotos/canga-verde.jpg" alt="Isa com uma canga verde estampada e colar de conchas" width="900" height="1600" loading="lazy"></div>
+      <div class="tira__foto tira__foto--larga"><img src="assets/img/fotos/selfie-vermelha.jpg" alt="Selfie da Isa de blusa vermelha e colares dourados" width="1600" height="1067" loading="lazy"></div>
+      <div class="tira__foto"><img src="assets/img/fotos/sobre-2.jpg" alt="Isa com o braço erguido na janela do trem" width="853" height="1280" loading="lazy"></div>
+      <div class="tira__foto"><img src="assets/img/fotos/faixa-mirante.jpg" alt="Isa em um mirante com vista para a praia" width="1201" height="1600" loading="lazy"></div>
     </div>
 
     <!-- Serviços -->
@@ -169,17 +133,14 @@
         <h2 class="titulo surgir" id="servicos-titulo">O que podemos criar juntos</h2>
         <p class="subtitulo surgir">Conteúdos que conectam marcas, experiências e pessoas através do meu olhar.</p>
       </div>
-      <div class="servicos__corpo">
-        <div class="servicos__midia revelar-foto" aria-hidden="true" data-servicos-midia></div>
-        <ol class="servicos__lista" data-servicos></ol>
-      </div>
+      <ul class="servicos__grade" data-servicos></ul>
     </section>
 
     <!-- Trabalhos e cases -->
     <section class="trabalhos" id="trabalhos" aria-labelledby="trabalhos-titulo">
       <div class="trabalhos__cabeca">
-        <h2 class="titulo surgir" id="trabalhos-titulo">O que as marcas aprovaram &amp; o que já fizemos juntos</h2>
-        <p class="subtitulo surgir">Histórias, experiências e marcas que fizeram parte da minha jornada.</p>
+        <h2 class="titulo surgir" id="trabalhos-titulo">Conteúdos aprovados pelas marcas</h2>
+        <p class="subtitulo surgir">Uma seleção por categoria. Toque para assistir.</p>
       </div>
       <div class="filtros" role="tablist" aria-label="Categorias de trabalhos" data-filtros></div>
       <div class="galeria" id="galeria" role="tabpanel" aria-live="polite" data-galeria></div>
@@ -201,8 +162,30 @@
         <h2 class="titulo surgir" id="cupons-titulo">Meus cupons</h2>
         <p class="subtitulo surgir">Descontos das marcas que eu uso e indico. Toque no cupom para copiar o código.</p>
       </div>
-      <ul class="cupons__grade" data-cupons></ul>
+      <ul class="cupons__lista" data-cupons></ul>
       <p class="visualmente-oculto" aria-live="polite" data-cupom-aviso></p>
+    </section>
+
+    <!-- Fora das telas -->
+    <section class="fora" aria-labelledby="fora-titulo">
+      <div class="fora__texto">
+        <h2 class="titulo surgir" id="fora-titulo">Fora das telas</h2>
+        <p class="surgir">Fora das telas, sou <strong>lash designer</strong> e tenho meu próprio <strong>studio de cílios</strong>. Também faço peças em <strong>crochê</strong>, que é meu jeito de desacelerar e criar algo com a minha identidade.</p>
+        <p class="surgir">Durante minha trajetória, tive o prazer de trabalhar com algumas marcas que se conectaram com a minha visão de mundo. E agora, espero que possamos criar algo incrível juntos através dessa mesma perspectiva!</p>
+        <svg class="sol-rodape surgir" aria-hidden="true" viewBox="0 0 60 60"><use href="#sol"/></svg>
+      </div>
+      <div class="fora__colagem">
+        <figure class="colagem__foto fora__f1 revelar-foto">
+          <img src="assets/img/fotos/fora-1.jpg" alt="Isa de top de crochê observando quadros em uma exposição" width="1600" height="1066" loading="lazy">
+        </figure>
+        <figure class="colagem__foto fora__f2 revelar-foto">
+          <img src="assets/img/fotos/trilha-mata.jpg" alt="Isa em uma trilha no meio da mata" width="1067" height="1600" loading="lazy">
+        </figure>
+        <figure class="colagem__foto fora__f3 revelar-foto">
+          <img src="assets/img/fotos/montanha.jpg" alt="Isa de braço erguido no alto de uma montanha" width="900" height="1600" loading="lazy">
+          <figcaption class="caixa caixa--sobre-foto">Viagens, trilhas, treinos e autocuidado.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <!-- Contato: o mar -->
@@ -292,8 +275,8 @@
     </symbol>
   </svg>
 
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/conteudo.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/config.js?v=2027"></script>
+  <script src="assets/js/conteudo.js?v=2027"></script>
+  <script src="assets/js/main.js?v=2027"></script>
 </body>
 </html>
