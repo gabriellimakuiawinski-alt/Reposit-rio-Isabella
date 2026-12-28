@@ -127,6 +127,26 @@
       ]));
     });
     cascata(grade.children, 3);
+    iniciarSetas(grade, document.querySelector("[data-setas]"));
+  }
+
+  /* Setas do trilho: só aparecem quando há serviços fora da tela */
+  function iniciarSetas(trilho, setas) {
+    if (!setas) return;
+    var botoes = setas.querySelectorAll("[data-seta]");
+    function atualizar() {
+      var sobra = trilho.scrollWidth - trilho.clientWidth;
+      setas.hidden = sobra < 8;
+      botoes[0].disabled = trilho.scrollLeft < 8;
+      botoes[1].disabled = trilho.scrollLeft > sobra - 8;
+    }
+    setas.addEventListener("click", function (e) {
+      var botao = e.target.closest("[data-seta]");
+      if (botao) trilho.scrollBy({ left: Number(botao.getAttribute("data-seta")) * trilho.clientWidth * 0.7, behavior: reduzirMovimento ? "auto" : "smooth" });
+    });
+    trilho.addEventListener("scroll", atualizar, { passive: true });
+    window.addEventListener("resize", atualizar);
+    atualizar();
   }
 
   /* Trabalhos e cases */

@@ -50,6 +50,12 @@ window.SITE_CONTEUDO = {
       descricao: "Visito lugares e testo produtos no meu dia a dia, contando como foi com uma opinião clara, de forma espontânea e próxima.",
       imagem: "assets/img/fotos/servico-resenha-principia.jpg",
       foco: "50% 73%"
+    },
+    {
+      titulo: "Lugares & Experiências",
+      descricao: "Hospedagens, restaurantes, lojas e destinos. Registro a experiência completa de cada lugar, da chegada aos detalhes que o tornam único, em foto e vídeo. Formato e direção definidos conforme o projeto.",
+      imagem: "assets/img/fotos/servico-lugares.jpg",
+      foco: "50% 78%"
     }
   ],
 
