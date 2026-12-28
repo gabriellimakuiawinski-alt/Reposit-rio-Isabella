@@ -21,7 +21,7 @@ window.SITE_CONTEUDO = {
       foco: "50% 60%"
     },
     {
-      titulo: "Produção de foto e vídeo (videomaker)",
+      titulo: "Produção de foto e vídeo",
       curto: "Foto e vídeo",
       descricao: "Planejamento, captação, edição e entrega de conteúdos visuais pensados para comunicar ideias, experiências e produtos.",
       imagem: "assets/img/fotos/ensaio-gravando.jpg",
