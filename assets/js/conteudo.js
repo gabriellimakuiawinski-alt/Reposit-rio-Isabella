@@ -14,11 +14,10 @@ window.SITE_CONTEUDO = {
       foco: "50% 33%"
     },
     {
-      titulo: "Conteúdos para divulgação da sua marca no meu perfil",
-      curto: "Divulgação no meu perfil",
-      descricao: "Reels, stories e posts que conectam produtos e experiências à minha rotina.",
-      imagem: "assets/img/fotos/servico-evento-oceane.jpg",
-      foco: "50% 45%"
+      titulo: "Conteúdo para marcas",
+      descricao: "Divulgação no meu perfil, de campanhas a testes e resenha de produtos, com formato e frequência definidos conforme o objetivo.",
+      imagem: "assets/img/fotos/servico-resenha-principia.jpg",
+      foco: "50% 73%"
     },
     {
       titulo: "Produção de foto e vídeo",
@@ -44,12 +43,6 @@ window.SITE_CONTEUDO = {
       descricao: "Looks provados no corpo, mostrando caimento, detalhes e combinações das peças.",
       imagem: "assets/img/fotos/provador.jpg",
       foco: "50% 36%"
-    },
-    {
-      titulo: "Resenha e experiências",
-      descricao: "Visito lugares e testo produtos no meu dia a dia, contando como foi com uma opinião clara, de forma espontânea e próxima.",
-      imagem: "assets/img/fotos/servico-resenha-principia.jpg",
-      foco: "50% 73%"
     },
     {
       titulo: "Lugares & Experiências",
@@ -142,7 +135,15 @@ window.SITE_CONTEUDO = {
     { nome: "Vans", logo: "assets/img/logos/vans.svg" },
     { nome: "Granado", logo: "assets/img/logos/granado.png" },
     { nome: "Phebo", logo: "assets/img/logos/phebo.png" },
-    { nome: "Braé", logo: "assets/img/logos/brae.png" }
+    { nome: "Braé", logo: "assets/img/logos/brae.png" },
+    { nome: "Piuka", logo: "assets/img/logos/piuka.png" },
+    { nome: "Sacratu", logo: "assets/img/logos/sacratu.svg" },
+    { nome: "UP4YOU", logo: "assets/img/logos/up4you.svg" },
+    { nome: "Avon", logo: "assets/img/logos/avon.svg" },
+    { nome: "Westwing", logo: "assets/img/logos/westwing.svg" },
+    { nome: "Principia", logo: "assets/img/logos/principia.png" },
+    { nome: "Hering", logo: "assets/img/logos/hering.svg" },
+    { nome: "Wine", logo: "assets/img/logos/wine.svg" }
   ],
 
   /*
@@ -153,18 +154,14 @@ window.SITE_CONTEUDO = {
     { marca: "Océane", codigo: "BELLA", logo: "assets/img/logos/oceane.png" },
     { marca: "Guava", codigo: "BELLAGUAVA", logo: "assets/img/logos/guava.svg" },
     { marca: "Aura Beauty", codigo: "AURABELLA", logo: "assets/img/logos/aura-beauty.png" },
-    { marca: "Granado", codigo: "GRA-Isabella", logo: "assets/img/logos/granado.png" },
-    { marca: "Phebo", codigo: "PHE-essencialmenteIsa", logo: "assets/img/logos/phebo.png" },
     { marca: "Mushin", codigo: "ISABELLA", logo: "" },
     { marca: "Avozon", codigo: "ISABELLA10", logo: "assets/img/logos/avozon.png" },
     { marca: "Alva Personal Care", codigo: "ISABELLAK10", logo: "assets/img/logos/alva.png" },
     { marca: "Saint Germain", codigo: "A-SGISABELLAPA", logo: "assets/img/logos/saint-germain.png" },
-    { marca: "TAO DEO", codigo: "ISA10", logo: "assets/img/logos/tao-deo.png" },
     { marca: "GE Beauty", codigo: "ISABELLA10", logo: "assets/img/logos/ge-beauty.svg" },
     { marca: "Scarlet", codigo: "SCARLETISA", logo: "assets/img/logos/scarlet.png" },
     { marca: "Rituária", codigo: "RITISAAHOLIVR", logo: "assets/img/logos/rituaria.png" },
     { marca: "Slow Beauty", codigo: "ISABELLA", logo: "assets/img/logos/slow-beauty.png" },
-    { marca: "Euro Relógios", codigo: "ISABELLA-689", logo: "assets/img/logos/euro-relogios.png" },
-    { marca: "Braé", codigo: "ESSENCIALMENTEISA", logo: "assets/img/logos/brae.png" }
+    { marca: "Euro Relógios", codigo: "ISABELLA-689", logo: "assets/img/logos/euro-relogios.png" }
   ]
 };

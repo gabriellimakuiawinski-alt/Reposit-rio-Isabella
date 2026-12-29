@@ -1123,7 +1123,7 @@ button.trabalho:hover .trabalho__capa img { transform: scale(1.04); }
   .trabalho__titulo { font-size: 1.1rem; }
 
   .marcas__cabeca { gap: .4rem; }
-  .marcas__grade { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 1rem; }
+  .marcas__grade { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin-top: 1rem; }
   .marca { min-height: 4.25rem; padding: .5rem .8rem; }
   .marca img { max-height: 2.4rem; }
   .marca--quadrada img { max-height: 3.2rem; }
@@ -1174,9 +1174,9 @@ button.trabalho:hover .trabalho__capa img { transform: scale(1.04); }
   .cupons__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* Tela bem larga: os oito serviços lado a lado, sem deslizar */
-@media (min-width: 1500px) {
-  .servicos__grade { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 1.1rem; margin-inline: 0; padding-inline: 0; overflow: visible; }
+/* Tela larga: os sete serviços lado a lado, sem deslizar */
+@media (min-width: 1360px) {
+  .servicos__grade { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1.1rem; margin-inline: 0; padding-inline: 0; overflow: visible; }
   .servico__titulo { font-size: 1.1rem; }
 }
 
